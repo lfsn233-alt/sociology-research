@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "XPorter — X/Twitterを無料でエクスポート：ポスト・フォロワー · CSV/JSON/XLSX",
+    "description": "Extension name for CWS"
+  },
+  "extDescription": {
+    "message": "Xのポスト、ブックマーク、アカウント一覧をCSV、JSON、XLSX、TXTに無料でエクスポート。ファイルはブラウザ内で作成します。",
+    "description": "Extension description for CWS"
+  }
+}

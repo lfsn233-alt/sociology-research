@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "XPorter — X/Twitter 무료 내보내기: 게시물·팔로워 · CSV/JSON/XLSX",
+    "description": "Extension name for CWS"
+  },
+  "extDescription": {
+    "message": "X 게시물, 북마크, 계정 목록을 CSV, JSON, XLSX, TXT로 무료로 내보내세요. 파일은 브라우저에서 생성됩니다.",
+    "description": "Extension description for CWS"
+  }
+}

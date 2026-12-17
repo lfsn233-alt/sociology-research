@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "XPorter — تصدير X/تويتر: المنشورات والمتابعون",
+    "description": "Extension name for CWS"
+  },
+  "extDescription": {
+    "message": "صدّر منشورات X والإشارات المرجعية وقوائم الحسابات إلى CSV أو JSON أو XLSX أو TXT مجانًا. تُنشأ الملفات في متصفحك.",
+    "description": "Extension description for CWS"
+  }
+}

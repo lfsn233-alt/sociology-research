@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "XPorter — X/Twitter dışa aktarma: gönderiler ve takipçiler",
+    "description": "Extension name for CWS"
+  },
+  "extDescription": {
+    "message": "X gönderi, yer işareti ve hesap listelerini CSV, JSON, XLSX veya TXT olarak ücretsiz aktarın. Dosyalar tarayıcıda oluşur.",
+    "description": "Extension description for CWS"
+  }
+}
