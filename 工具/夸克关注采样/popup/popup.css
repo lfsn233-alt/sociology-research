@@ -1,0 +1,4274 @@
+/* XPorter Popup — Styles */
+/* Neutral utility surfaces; dark by default, light via .light. */
+
+:root {
+  /* Dark glass theme (default) */
+  --bg-primary: rgba(255, 255, 255, 0.08);
+  --bg-secondary: rgba(255, 255, 255, 0.06);
+  --bg-secondary-rgb: 25, 39, 52;
+  --bg-tertiary: rgba(255, 255, 255, 0.04);
+  --bg-hover: rgba(255, 255, 255, 0.12);
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.74);
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --accent: #60B8FF;
+  --accent-hover: #8DCFFF;
+  --accent-glow: rgba(96, 184, 255, 0.2);
+  --success: #00BA7C;
+  --warning: #FFD166;
+  --danger: #F4212E;
+  --border: rgba(255, 255, 255, 0.18);
+  --input-bg: rgba(255, 255, 255, 0.07);
+  --control-hover-bg: rgba(255, 255, 255, 0.24);
+  --control-hover-shadow: 0 6px 18px rgba(6, 10, 28, 0.42);
+  /* Shadows tinted with the deep-navy backdrop instead of pure black — reads
+     more like real glass casting onto a colored surface. */
+  --shadow: rgba(7, 11, 30, 0.35);
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  /* Glass-specific tokens */
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.20);
+  --glass-border-strong: rgba(255, 255, 255, 0.34);
+  --glass-blur: 24px;
+  /* Edge refraction: bright top hairline + faint dark bottom hairline so glass
+     panels catch light on one edge and fall into shadow on the other. */
+  --glass-inner-glow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+  --glass-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 0 rgba(7, 11, 30, 0.22);
+  --glass-shadow: 0 10px 34px rgba(6, 10, 28, 0.46), 0 2px 8px rgba(6, 10, 28, 0.30);
+  /* Contained shadow for in-flow cards (e.g. the export-status panel): a tight
+     ambient shadow that stays close to the card instead of bleeding down onto
+     the action buttons that sit right below it. */
+  --card-shadow: 0 2px 8px rgba(6, 10, 28, 0.30);
+
+  /* Per-topic icon accents (About "How XPorter works" rows) */
+  --ic-green: #00BA7C;
+  --ic-blue: #60B8FF;
+  --ic-purple: #A78BFA;
+  --ic-cyan: #22D3EE;
+  --ic-amber: #FFC94D;
+  --ic-pink: #F472B6;
+  --ic-teal: #2DD4BF;
+}
+
+/* ========== LIGHT THEME ========== */
+body.light {
+  --bg-primary: rgba(255, 255, 255, 0.45);
+  --bg-secondary: rgba(255, 255, 255, 0.32);
+  --bg-secondary-rgb: 247, 249, 250;
+  --bg-tertiary: rgba(255, 255, 255, 0.20);
+  --bg-hover: rgba(255, 255, 255, 0.55);
+  --text-primary: rgba(0, 0, 0, 0.90);
+  --text-secondary: rgba(0, 0, 0, 0.66);
+  --text-muted: rgba(0, 0, 0, 0.50);
+  --accent: #0A6FDB;
+  --accent-hover: #0860C0;
+  --accent-glow: rgba(10, 111, 219, 0.22);
+  --success: #00BA7C;
+  --warning: #F59E0B;
+  --danger: #F4212E;
+  --border: rgba(0, 0, 0, 0.18);
+  /* Opaque neutral controls keep the same white over every gradient stop. */
+  --control-bg: #f4f5fa;
+  --input-bg: var(--control-bg);
+  --control-hover-bg: #ffffff;
+  --control-hover-shadow: 0 6px 18px rgba(30, 41, 89, 0.18);
+  --shadow: rgba(30, 41, 89, 0.16);
+
+  --glass-bg: rgba(255, 255, 255, 0.32);
+  --glass-border: rgba(0, 0, 0, 0.16);
+  --glass-border-strong: rgba(0, 0, 0, 0.26);
+  --glass-blur: 28px;
+  --glass-inner-glow: inset 0 1px 0 0 rgba(255, 255, 255, 0.70);
+  --glass-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.75), inset 0 -1px 0 0 rgba(30, 41, 89, 0.10);
+  --glass-shadow: 0 10px 34px rgba(30, 41, 89, 0.16), 0 2px 8px rgba(30, 41, 89, 0.10);
+  --card-shadow: 0 2px 8px rgba(30, 41, 89, 0.12);
+
+  /* Per-topic icon accents — darker fills for light backgrounds */
+  --ic-green: #059669;
+  --ic-blue: #0A6FDB;
+  --ic-purple: #7C3AED;
+  --ic-cyan: #0891B2;
+  --ic-amber: #B45309;
+  --ic-pink: #DB2777;
+  --ic-teal: #0D9488;
+}
+
+/* Force light theme overrides for elements that use explicit colors */
+body.light .header {
+  border-bottom-color: var(--border);
+}
+
+body.light .tab {
+  color: var(--text-secondary);
+}
+
+body.light .tab.active {
+  color: var(--accent);
+  background: rgba(10, 111, 219, 0.08);
+}
+
+body.light .select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23536471' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+}
+
+body.light .date-row input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+
+/* Dark theme: invert the native calendar icon so it isn't dark-on-dark. */
+.date-row input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+}
+
+body.light .progress-fill {
+  box-shadow: 0 0 8px rgba(29, 155, 240, 0.3);
+}
+
+body.light .footer {
+  border-top-color: var(--border);
+}
+
+/* ========== GLASS EFFECTS (always active) ========== */
+/* Apple-style frosted glass, displacement blur, inner glow borders */
+
+/* Glass mode: Main popup container */
+.popup {
+  display: flex;
+  flex-direction: column;
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6) brightness(1.05);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6) brightness(1.05);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inner-glow);
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass header */
+.header {
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body.light .header {
+  background: rgba(255, 255, 255, 0.20);
+}
+
+/* Glass tabs */
+.tabs {
+  border-bottom: 1px solid var(--glass-border);
+  background: rgba(4, 10, 26, 0.34);
+}
+
+body.light .tabs {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Tab hover — clearly brighter (whiten) in both themes, matching the rest of
+   the controls. Tabs are navigation, so they brighten but do NOT lift. */
+.tab:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-primary);
+}
+
+body.light .tab:hover {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--text-primary);
+}
+
+/* Active tab — accent-tinted cell + a centered, rounded, glowing indicator
+   bar (replaces the old flat full-width underline for a fresher look). */
+.tab.active {
+  color: var(--accent);
+  background: rgba(96, 184, 255, 0.10);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.account-card {
+  min-height: 58px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(96, 184, 255, 0.12), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(96, 184, 255, 0.28);
+  box-shadow: var(--glass-edge), 0 8px 22px rgba(14, 38, 74, 0.16);
+}
+
+body.light .account-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.60), rgba(255, 255, 255, 0.68));
+  border-color: rgba(0, 0, 0, 0.16);
+  box-shadow: var(--glass-inner-glow), 0 4px 14px rgba(14, 38, 74, 0.10);
+}
+
+.account-card--editable {
+  transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out,
+    background-color 0.15s ease-out;
+}
+
+.account-card--editable:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow), var(--glass-inner-glow);
+}
+
+.account-card--editable.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent),
+    var(--glass-inner-glow);
+}
+
+.account-avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  max-width: 38px;
+  min-height: 38px;
+  max-height: 38px;
+  aspect-ratio: 1;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  font-size: calc(19px * var(--text-scale, 1));
+  background: rgba(96, 184, 255, 0.14);
+  outline: 1px solid oklch(1 0 0 / 0.10);
+  outline-offset: -1px;
+}
+
+body.light .account-avatar {
+  outline-color: oklch(0 0 0 / 0.10);
+}
+
+.account-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.account-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#targetAccountCopy {
+  gap: 1px;
+}
+
+.account-copy > strong,
+.account-name {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#targetAccountName {
+  color: var(--text-secondary);
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.account-meta {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: calc(12px * var(--text-scale, 1));
+}
+
+#bookmarksAccountHandle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.account-meta--input {
+  width: 100%;
+  min-height: 29px;
+  gap: 0;
+  padding: 4px 6px 4px 7px;
+  border-radius: 6px;
+  background: rgba(4, 12, 31, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  cursor: text;
+  transition: background-color 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.account-meta--input:hover {
+  background: rgba(4, 12, 31, 0.32);
+  box-shadow: inset 0 0 0 1px rgba(126, 201, 255, 0.22);
+}
+
+.account-meta--input:focus-within {
+  background: rgba(4, 12, 31, 0.38);
+  box-shadow:
+    inset 0 0 0 1px rgba(126, 201, 255, 0.5),
+    0 0 0 2px rgba(96, 184, 255, 0.11);
+}
+
+body.light .account-meta--input {
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(15, 55, 88, 0.16);
+}
+
+body.light .account-meta--input:hover {
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: inset 0 0 0 1px rgba(10, 111, 219, 0.28);
+}
+
+body.light .account-meta--input:focus-within {
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 0 0 1px rgba(10, 111, 219, 0.5),
+    0 0 0 2px rgba(10, 111, 219, 0.1);
+}
+
+.account-input-prefix {
+  flex: 0 0 auto;
+  color: var(--text-primary);
+  font-size: calc(15px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+.account-meta--input input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: calc(15px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  caret-color: var(--accent);
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+.account-meta--input input::placeholder {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.account-edit-icon {
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 6px;
+  display: grid;
+  flex: 0 0 16px;
+  place-items: center;
+  color: var(--text-muted);
+  opacity: 0.76;
+  pointer-events: none;
+  transition: color 0.15s ease-out, opacity 0.15s ease-out;
+}
+
+.account-edit-icon svg {
+  display: block;
+}
+
+.account-meta--input:hover .account-edit-icon,
+.account-meta--input:focus-within .account-edit-icon {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.account-owner-badge {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #06223a;
+  background: var(--accent);
+  font-size: calc(10px * var(--text-scale, 1));
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+body.light .account-owner-badge {
+  color: #fff;
+}
+
+.field-error {
+  margin-top: 5px;
+  color: var(--danger);
+  font-size: calc(11px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Glass select */
+.select {
+  background-color: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-edge);
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: calc(14px * var(--text-scale, 1));
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238899A6' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+/* Glass select — light specific */
+body.light .select {
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  box-shadow: var(--glass-inner-glow), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* RTL: move the chevron to the leading (left) edge and pad that side so it
+   doesn't sit under the right-aligned label. */
+[dir="rtl"] .select {
+  background-position: left 12px center;
+  padding-left: 30px;
+  padding-right: 12px;
+}
+
+/* Glass small inputs */
+.input-small {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-inner-glow);
+  width: 50px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: calc(14px * var(--text-scale, 1));
+  font-family: inherit;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+body.light .input-small {
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  box-shadow: var(--glass-inner-glow), 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.input-small:focus {
+  border-color: var(--accent);
+}
+
+/* Glass export status — status content first, compact contextual actions in a
+   separate row below it. Keeping the progress bar full-width makes the state
+   easier to scan and avoids a large square action dominating the card. */
+.export-status {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  /* Contained ambient shadow — keeps the panel grounded without bleeding its
+     drop shadow onto the action buttons below it. */
+  box-shadow: var(--card-shadow), var(--glass-edge);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 14px;
+  border-radius: var(--radius);
+  /* Match the 8px rhythm of the .actions button stack below so the gap above
+     the Resume row equals the gap between the buttons. */
+  margin-bottom: 8px;
+  display: grid;
+  /* One column that never grows past the card: a wide child (the Resume row
+     in long locales or large text) must shrink instead of pushing every
+     action beyond the card edge. */
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+}
+
+.status-info {
+  width: 100%;
+  min-width: 0;
+}
+
+.status-action-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* A single action fills its row, without a vacant leading column. */
+.status-action-stack.running-actions {
+  display: grid;
+}
+
+.status-action-stack.txt-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.status-action-stack.txt-actions .btn-status-action {
+  gap: 5px;
+  padding-inline: 10px;
+  font-size: calc(12px * var(--text-scale, 1));
+}
+
+.btn.btn-status-action {
+  flex-direction: row;
+  gap: 7px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: calc(13px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: var(--radius-sm);
+}
+
+.status-action-stack.running-actions .btn-status-action {
+  width: 100%;
+  min-width: 104px;
+  max-width: 100%;
+}
+
+.btn.btn-status-action span {
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.btn.btn-status-action svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Download progress: file counter on top, the stage within that file below. */
+.btn.btn-status-action .download-label-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.btn.btn-status-action .download-sublabel {
+  font-size: calc(11px * var(--text-scale, 1));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+/* Glass buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #1D9BF0 0%, #148CDC 50%, #28AAFF 100%);
+  border: 1px solid rgba(29, 155, 240, 0.7);
+  box-shadow: 0 4px 16px rgba(29, 155, 240, 0.30), var(--glass-inner-glow);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, rgba(56, 175, 255, 1) 0%, rgba(40, 160, 245, 1) 50%, rgba(80, 190, 255, 1) 100%);
+  box-shadow: 0 6px 24px rgba(29, 155, 240, 0.55), 0 0 22px rgba(96, 184, 255, 0.50), var(--glass-edge);
+  transform: translateY(-1px);
+}
+
+body.light .btn-primary {
+  background: linear-gradient(135deg, #0A6FDB 0%, #0879E8 50%, #2B8FF0 100%);
+  border: 1px solid rgba(8, 96, 192, 0.6);
+  box-shadow: 0 4px 16px rgba(10, 111, 219, 0.35), 0 2px 4px rgba(0, 0, 0, 0.12);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.20);
+  color: #fff;
+}
+
+body.light .btn-primary:hover {
+  background: linear-gradient(135deg, #2B8FF0 0%, #1E86EE 50%, #46A0FF 100%);
+  box-shadow: 0 6px 24px rgba(10, 111, 219, 0.50), 0 0 20px rgba(43, 143, 240, 0.45), 0 2px 6px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background: rgba(220, 38, 38, 0.78);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.30), var(--glass-edge);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: rgba(232, 50, 50, 0.96);
+  box-shadow: 0 6px 24px rgba(220, 38, 38, 0.46), 0 0 20px rgba(244, 80, 80, 0.42), var(--glass-edge);
+}
+
+/* Warning / amber — the Download square button. Dark text for contrast on gold. */
+.btn-warning {
+  background: linear-gradient(135deg, #FFD45A 0%, #F5B73C 50%, #FFCB52 100%);
+  border: 1px solid rgba(214, 158, 30, 0.6);
+  box-shadow: 0 4px 16px rgba(214, 158, 30, 0.34), var(--glass-edge);
+  color: #4a3500;
+}
+
+.btn-warning:hover {
+  background: linear-gradient(135deg, #FFDE74 0%, #FFC44E 50%, #FFD968 100%);
+  box-shadow: 0 6px 24px rgba(214, 158, 30, 0.46), 0 0 22px rgba(255, 203, 82, 0.5), var(--glass-edge);
+}
+
+/* Cool blue distinguishes Copy from the amber file download without adding a
+   second loud accent to the status card. */
+.btn-copy {
+  background: linear-gradient(135deg, rgba(72, 164, 196, 0.88), rgba(48, 132, 170, 0.94));
+  border: 1px solid rgba(137, 211, 230, 0.46);
+  box-shadow: 0 4px 14px rgba(25, 100, 132, 0.30), var(--glass-edge);
+  color: #f4fbff;
+}
+
+.btn-copy:hover {
+  background: linear-gradient(135deg, rgba(86, 182, 211, 0.96), rgba(54, 145, 184, 0.98));
+  box-shadow: 0 6px 20px rgba(25, 100, 132, 0.40), var(--glass-edge);
+}
+
+/* Status actions use restrained horizontal treatments instead of warning-like
+   square tiles. Text and icons provide meaning in addition to color. */
+.btn-status-action.btn-danger {
+  background: rgba(244, 63, 78, 0.11);
+  border: 1px solid rgba(255, 126, 137, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #ff9ba4;
+}
+
+.btn-status-action.btn-danger:hover {
+  background: rgba(244, 63, 78, 0.19);
+  border-color: rgba(255, 142, 152, 0.68);
+  box-shadow: 0 0 0 3px rgba(244, 63, 78, 0.12);
+}
+
+.btn-status-action.btn-warning {
+  background: rgba(255, 209, 102, 0.12);
+  border: 1px solid rgba(255, 209, 102, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #ffe19b;
+}
+
+.btn-status-action.btn-warning:hover {
+  background: rgba(255, 209, 102, 0.2);
+  border-color: rgba(255, 218, 128, 0.65);
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.11);
+}
+
+.btn-status-action.btn-copy {
+  background: rgba(87, 191, 231, 0.11);
+  border: 1px solid rgba(125, 211, 242, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #b9ecff;
+}
+
+.btn-status-action.btn-copy:hover {
+  background: rgba(87, 191, 231, 0.19);
+  border-color: rgba(145, 222, 249, 0.58);
+  box-shadow: 0 0 0 3px rgba(87, 191, 231, 0.1);
+}
+
+body.light .btn-status-action.btn-danger {
+  background: rgba(190, 24, 42, 0.07);
+  border-color: rgba(190, 24, 42, 0.28);
+  box-shadow: none;
+  color: #a8172d;
+}
+
+body.light .btn-status-action.btn-warning {
+  background: rgba(255, 196, 61, 0.16);
+  border-color: rgba(157, 105, 0, 0.3);
+  box-shadow: none;
+  color: #674500;
+}
+
+body.light .btn-status-action.btn-copy {
+  background: rgba(10, 111, 173, 0.08);
+  border-color: rgba(10, 111, 173, 0.25);
+  box-shadow: none;
+  color: #075d91;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  box-shadow: 0 2px 10px rgba(6, 10, 28, 0.30), var(--glass-edge);
+  color: var(--text-primary);
+}
+
+body.light .btn-secondary {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(0, 0, 0, 0.16);
+  box-shadow: 0 2px 8px rgba(30, 41, 89, 0.12), var(--glass-edge);
+}
+
+/* Neutral control interaction is shared with choice rows and About panels
+   in the surface rules below the appearance variants. */
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: calc(13px * var(--text-scale, 1));
+  padding: 8px 16px;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Resume row */
+.resume-row {
+  display: flex;
+  /* Too narrow for count, label and button (large text, long locales):
+     the button takes its own full-width line instead of leaving the card. */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.result-actions { min-width: 0; }
+
+.replies-fallback-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.replies-fallback-actions .btn {
+  width: 100%;
+}
+
+.input-resume {
+  width: 70px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.10);
+  box-shadow: var(--glass-edge);
+  color: var(--text-primary);
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 600;
+  font-family: inherit;
+  text-align: center;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+body.light .input-resume {
+  border-color: rgba(0, 0, 0, 0.16);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+/* ============================================================
+   TIER 3 — text inputs you type into (single source of truth).
+   Username, cooldown numbers, custom quantity, resume count, date pickers.
+   Hover: accent glow ring + a slight lighten, but NO lift — they're fields,
+   not buttons. body.light copies are required for specificity (the light base
+   rules would otherwise cancel the hover). */
+.account-card--editable:hover,
+.input-small:hover,
+.input-resume:hover,
+.date-row input[type="date"]:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow), var(--glass-edge);
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+body.light .account-card--editable:hover,
+body.light .input-small:hover,
+body.light .input-resume:hover,
+body.light .date-row input[type="date"]:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow), var(--glass-edge);
+  background-color: rgba(255, 255, 255, 0.70);
+}
+
+.input-resume:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(29, 155, 240, 0.2);
+}
+
+.resume-label {
+  font-size: calc(13px * var(--text-scale, 1));
+  color: var(--text-secondary);
+  /* Wraps onto two lines before the row can overflow its card. */
+  flex: 1 1 3.5em;
+  min-width: 0;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.btn-resume {
+  flex: 1 0 auto;
+  padding: 10px 16px;
+}
+
+.resume-play-icon {
+  width: 18px;
+  height: 18px;
+  transform-origin: 48% 50%;
+}
+
+/* A saved stopped export is an occasional, actionable state. Let only the
+   play glyph breathe so the native Resume button remains stable and readable. */
+@media (prefers-reduced-motion: no-preference) {
+  .resume-row.is-stopped .resume-play-icon {
+    animation: resumePlayBreathe 2.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+  }
+}
+
+@keyframes resumePlayBreathe {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: translateX(0) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateX(1px) scale(1.08);
+  }
+}
+
+/* Glass progress bar */
+.progress-bar {
+  background: rgba(255, 255, 255, 0.06);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+/* The white 6% track is invisible on the light backdrop — darken it there. */
+body.light .progress-bar {
+  background: rgba(0, 0, 0, 0.10);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg,
+      rgba(29, 155, 240, 0.65) 0%,
+      rgba(96, 184, 255, 0.95) 35%,
+      rgba(133, 207, 255, 1) 50%,
+      rgba(96, 184, 255, 0.95) 65%,
+      rgba(29, 155, 240, 0.65) 100%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.5s ease;
+  position: relative;
+  box-shadow: 0 0 10px rgba(96, 184, 255, 0.55);
+  /* Continuously flow the gradient so the bar visibly shimmers while working. */
+  animation: progressFlow 2.2s linear infinite;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 100%);
+  background-size: 200% 100%;
+  animation: shine 1.5s infinite linear;
+}
+
+@keyframes shine {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes progressFlow {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.progress-fill.indeterminate {
+  width: 100% !important;
+  background: linear-gradient(90deg, transparent, var(--accent), #1DA1F2, transparent);
+  background-size: 300% 100%;
+  animation: indeterminate 1.5s infinite linear;
+  box-shadow: none;
+}
+
+.progress-fill.indeterminate::after {
+  display: none;
+}
+
+@keyframes indeterminate {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* Any wait between requests: amber width advances from 0 to 100% over the
+   exact wait duration, paired with the yellow countdown status. */
+.progress-fill.cooldown {
+  background: linear-gradient(90deg,
+      rgba(245, 180, 40, 0.7) 0%,
+      rgba(255, 209, 102, 1) 50%,
+      rgba(245, 180, 40, 0.7) 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 10px rgba(245, 180, 40, 0.55);
+  animation: progressFlow 3.4s linear infinite;
+}
+
+.progress-fill.cooldown::after {
+  display: none;
+}
+
+/* X's own rate limit is not ordinary pacing: the monochrome diagonal track
+   stays unmistakable in both themes and the shield icon/text carry the same
+   meaning without relying on color. */
+.progress-fill.rate-limit {
+  background: repeating-linear-gradient(
+    135deg,
+    #f7fbff 0 8px,
+    #f7fbff 8px 12px,
+    #243451 12px 20px
+  );
+  background-size: 28px 28px;
+  box-shadow: 0 0 12px rgba(235, 245, 255, 0.42);
+  animation: rateLimitStripe 1.4s linear infinite;
+}
+
+.progress-fill.rate-limit::after,
+.progress-fill.safety-break::after {
+  display: none;
+}
+
+/* A user-scheduled safety break has a calmer teal treatment so it cannot be
+   confused with either the amber request spacing or X's striped rate limit. */
+.progress-fill.safety-break {
+  background: repeating-linear-gradient(
+    135deg,
+    #58e0d2 0 10px,
+    #58e0d2 10px 14px,
+    #187f85 14px 22px
+  );
+  background-size: 31px 31px;
+  box-shadow: 0 0 12px rgba(88, 224, 210, 0.48);
+  animation: safetyBreakStripe 2.2s linear infinite;
+}
+
+/* Stopped by the user: a static violet/slate fill. It preserves measured
+   progress without borrowing the moving stripes used for X or safety waits. */
+.progress-fill.stopped {
+  background: linear-gradient(90deg, #56627d 0%, #8b7fd1 58%, #b8aef0 100%);
+  background-size: 100% 100%;
+  box-shadow: 0 0 10px rgba(184, 174, 240, 0.34);
+  animation: none;
+}
+
+.progress-fill.stopped::after {
+  display: none;
+}
+
+body.light .progress-fill.stopped {
+  background: linear-gradient(90deg, #59647a 0%, #7767c2 58%, #907fd4 100%);
+  box-shadow: 0 0 8px rgba(91, 72, 174, 0.24);
+}
+
+@keyframes rateLimitStripe {
+  to { background-position: 28px 0; }
+}
+
+@keyframes safetyBreakStripe {
+  to { background-position: 31px 0; }
+}
+
+
+/* Glass footer */
+.footer {
+  margin-block-start: auto;
+  border-top: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 8px 16px;
+  text-align: center;
+  font-size: calc(11px * var(--text-scale, 1));
+  color: var(--text-muted);
+}
+
+body.light .footer {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.footer-separator {
+  margin-left: 6px;
+  opacity: 0.6;
+}
+
+.footer-date {
+  margin-left: 6px;
+  opacity: 0.7;
+}
+
+.custom-quantity-input {
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* ========== Seen posts dataset ==========
+   A compact collapsible row (same chrome as Export History via .history-field
+   + .history-toggle); the old always-open card read as more important than
+   the export history above it. */
+.feed-db-live {
+  margin-left: 2px;
+  color: var(--accent);
+  font-size: calc(12px * var(--text-scale, 1));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.feed-db-body {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-edge);
+}
+
+.feed-db-description,
+.feed-db-summary {
+  margin: 5px 0 0;
+  color: var(--text-muted);
+  font-size: calc(12px * var(--text-scale, 1));
+  line-height: 1.4;
+}
+
+.feed-db-summary {
+  color: var(--text-secondary);
+}
+
+.feed-db-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.feed-db-actions .btn {
+  min-height: 34px;
+  padding: 7px 9px;
+  font-size: calc(12px * var(--text-scale, 1));
+}
+
+.feed-db-clear {
+  color: var(--danger);
+}
+
+/* ========== Export History ========== */
+.history-field {
+  margin-top: 4px;
+}
+
+.history-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-size: calc(13px * var(--text-scale, 1));
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--glass-edge);
+}
+
+/* .history-toggle:hover is handled by the TIER 2 group rule above */
+
+.history-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.history-chevron {
+  transition: transform 0.3s ease;
+  opacity: 0.6;
+}
+
+.history-chevron.open {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.history-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 16px 8px;
+  color: var(--text-muted);
+  font-size: calc(13px * var(--text-scale, 1));
+}
+
+/* History card */
+.history-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  box-shadow: var(--glass-edge);
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.history-card:hover {
+  border-color: var(--glass-border-strong);
+}
+
+.history-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--glass-border);
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+}
+
+.history-avatar-placeholder {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: calc(16px * var(--text-scale, 1));
+  font-weight: 700;
+}
+
+.history-info {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.history-name {
+  font-size: calc(13px * var(--text-scale, 1));
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-handle {
+  font-size: calc(11px * var(--text-scale, 1));
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-meta {
+  font-size: calc(11px * var(--text-scale, 1));
+  color: var(--text-secondary);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.history-meta .history-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: calc(10px * var(--text-scale, 1));
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  background: rgba(96, 184, 255, 0.15);
+  color: var(--accent);
+}
+
+.history-meta .history-partial-badge {
+  background: rgba(255, 173, 31, 0.16);
+  color: var(--warning);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.history-dl-btn {
+  background: rgba(0, 186, 124, 0.2);
+  border: 1px solid rgba(0, 186, 124, 0.4);
+  color: var(--success);
+  border-radius: 6px;
+  padding: 5px 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.history-dl-btn:hover {
+  background: rgba(0, 186, 124, 0.35);
+  transform: scale(1.08);
+}
+
+.history-del-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, background 0.2s;
+  opacity: 0;
+}
+
+.history-card:hover .history-del-btn,
+.history-card:focus-within .history-del-btn,
+.history-del-btn:focus-visible:where(body:not([data-input-modality="pointer"]) *) {
+  opacity: 1;
+}
+
+.history-del-btn:hover {
+  color: var(--danger);
+  background: rgba(244, 33, 46, 0.1);
+}
+
+.history-clear-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  background: transparent;
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  color: var(--text-muted);
+  font-size: calc(11px * var(--text-scale, 1));
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.history-clear-btn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+
+/* Sign-in prerequisite: use the same neutral surface as the form controls
+   in every appearance, with the action highlighted instead of red body copy. */
+.auth-warning {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-edge);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.auth-warning-icon {
+  display: flex;
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.auth-warning > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.auth-warning a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-warning a:hover {
+  color: var(--accent-hover);
+}
+
+.auth-warning a:focus-visible:where(body:not([data-input-modality="pointer"]) *) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Specular highlight — Apple-style top edge glow */
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      rgba(255, 255, 255, 0.5),
+      rgba(255, 255, 255, 0.3),
+      transparent);
+  pointer-events: none;
+}
+
+/* Checkbox / Toggle in glass mode */
+.toggle-track {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255, 255, 255, 0.06);
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 12px;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  flex-shrink: 0;
+}
+
+.toggle-input:checked+.toggle-track {
+  background: linear-gradient(135deg, #3BA0F0, #60B8FF);
+  border-color: rgba(96, 184, 255, 0.5);
+  box-shadow: 0 0 14px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+body.light .toggle-track {
+  background: rgba(0, 0, 0, 0.10);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.10), 0 1px 0 rgba(255, 255, 255, 0.40);
+}
+
+body.light .toggle-input:checked+.toggle-track {
+  background: linear-gradient(135deg, #0A6FDB, #2B8FF0);
+  border-color: rgba(8, 96, 192, 0.5);
+  box-shadow: 0 0 12px rgba(10, 111, 219, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Ladybug toggle: the same switch, but red when on (to match the bug). */
+.toggle-input:checked+.toggle-track--bug {
+  background: linear-gradient(135deg, #e0392b, #f4584a);
+  border-color: rgba(240, 88, 74, 0.55);
+  box-shadow: 0 0 14px rgba(226, 59, 46, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+body.light .toggle-input:checked+.toggle-track--bug {
+  background: linear-gradient(135deg, #d32a1e, #ea4436);
+  border-color: rgba(211, 42, 30, 0.5);
+  box-shadow: 0 0 12px rgba(211, 42, 30, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Date inputs */
+.date-row input[type="date"] {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-inner-glow), 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: calc(13px * var(--text-scale, 1));
+  font-family: inherit;
+  outline: none;
+}
+
+.date-row input[type="date"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow), var(--glass-inner-glow);
+}
+
+body.light .date-row input[type="date"] {
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  box-shadow: var(--glass-inner-glow), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+body.light .date-row input[type="date"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow), var(--glass-inner-glow);
+}
+
+/* ========== Gradient background ========== */
+body {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 70%),
+    linear-gradient(135deg, #0a1122 0%, #162033 50%, #0a1122 100%) !important;
+  width: 350px;
+  min-height: 200px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: calc(14px * var(--text-scale, 1));
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+body.light {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.22) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(147, 51, 234, 0.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(14, 165, 233, 0.14) 0%, transparent 70%),
+    linear-gradient(135deg, #7fa8dc 0%, #a88bc4 50%, #85b3d8 100%) !important;
+}
+
+/* ========== END GLASS MODE ========== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  position: relative;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  color: #ffd60a;
+  --zap-glow: 8px;
+  --zap-glow-hi: 13px;
+  /* Glow colours are theme-aware. Dark theme: a warm yellow halo. Light theme:
+     the bolt stays the same bright yellow, but a yellow glow would vanish on the
+     pale background — so we add a crisp dark-indigo shadow tight around it plus a
+     soft violet lift. That separates the yellow without changing its colour or
+     drawing a literal outline. (--zap-extra may hold several drop-shadows.) */
+  --zap-c1: rgba(255, 200, 36, 0.72);
+  --zap-c2: rgba(255, 222, 92, 1);
+  --zap-extra: drop-shadow(0 0 0 transparent);
+  filter: drop-shadow(0 0 var(--zap-glow) var(--zap-c1)) var(--zap-extra);
+  /* same periods as .about-icon so the two bolts flicker together
+     (ladybug.js also re-syncs their phase when the About tab opens) */
+  animation: zap-glow 5s ease-in-out infinite, zap-flicker 7s linear infinite;
+}
+
+body.light .logo,
+body.light .about-icon {
+  color: #ffd60a;
+  /* A big, warm golden glow that actually reads on the pale background, plus a
+     SOFT (wide, low-opacity) violet separation instead of a hard edge. */
+  --zap-c1: rgba(255, 184, 24, 0.7);
+  --zap-c2: rgba(255, 204, 48, 0.95);
+  --zap-extra: drop-shadow(0 0 4px rgba(72, 46, 132, 0.42)) drop-shadow(0 2px 10px rgba(99, 70, 229, 0.3));
+}
+
+/* Larger glow radius on the light theme so the warm halo is clearly visible. */
+body.light .logo,
+body.light .about-icon { --zap-glow: 13px; --zap-glow-hi: 21px; }
+
+/* Fill the bolt yellow (not just its outline) so it reads as a lit lightning. */
+.logo svg path,
+.about-icon svg path {
+  fill: currentColor;
+}
+
+/* Lucide icon base */
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  margin-right: 2px;
+}
+
+.brand {
+  font-family: 'Avenir Next', 'Avenir', 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  font-size: calc(20px * var(--text-scale, 1));
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #4DA8FF, var(--accent) 55%, #1DA1F2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Lightning bolt: a slow, very gentle glow breathing, plus an occasional
+   lightbulb-style flicker (quick power-off then a sharp snap back to full).
+   Two animations on slightly different, non-synced periods read as natural. */
+@keyframes zap-glow {
+  0%, 100% { filter: drop-shadow(0 0 var(--zap-glow, 8px) var(--zap-c1, rgba(255, 200, 36, 0.72))) var(--zap-extra, drop-shadow(0 0 0 transparent)); }
+  50% { filter: drop-shadow(0 0 var(--zap-glow-hi, 13px) var(--zap-c2, rgba(255, 222, 92, 1))) var(--zap-extra, drop-shadow(0 0 0 transparent)); }
+}
+
+@keyframes zap-flicker {
+  0%, 37%, 100% { opacity: 1; }
+  37.6% { opacity: 0.4; }
+  38.2% { opacity: 1; }
+  38.9% { opacity: 0.62; }
+  39.5% { opacity: 1; }
+  71% { opacity: 1; }
+  71.5% { opacity: 0.3; }
+  72% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .about-icon {
+    animation: none !important;
+  }
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  transition: all 0.2s;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* .theme-toggle hover is unified with .lang-btn below — same whiten + glow. */
+
+/* Center the SVG itself without the inline text baseline's descender space. */
+.theme-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Header icon link (GitHub) — mirrors .theme-toggle exactly. */
+.header-icon-btn {
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  transition: all 0.2s;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  color: var(--text-primary);
+}
+
+body.light .header-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  color: var(--text-primary);
+}
+
+/* Language Selector */
+.lang-selector {
+  position: relative;
+  z-index: 1000;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 20px;
+  transition: all 0.25s ease;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: calc(12px * var(--text-scale, 1));
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Header icon buttons (language + theme) share one hover: whiten + accent
+   border + soft glow ring, so they read identically. */
+.lang-btn:hover,
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  color: var(--text-primary);
+}
+
+.lang-btn.active {
+  background: rgba(96, 184, 255, 0.12);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+body.light .lang-btn:hover,
+body.light .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  color: var(--text-primary);
+}
+
+body.light .lang-btn.active {
+  background: rgba(10, 111, 219, 0.10);
+  border-color: var(--accent);
+}
+
+.lang-flag {
+  font-size: calc(16px * var(--text-scale, 1));
+  line-height: 1;
+}
+
+.lang-code {
+  text-transform: uppercase;
+}
+
+.lang-chevron {
+  transition: transform 0.25s ease;
+  opacity: 0.6;
+}
+
+.lang-btn.active .lang-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* Language Dropdown */
+.lang-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 160px;
+  width: max-content;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: var(--glass-shadow), var(--glass-inner-glow);
+  z-index: 1000;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: 320px;
+  animation: langDropdownIn 0.2s ease;
+  padding: 4px;
+}
+
+/* RTL: the selector lives on the left in RTL, so anchor the dropdown to the
+   left edge (it was anchored right and opened off-screen — names got clipped). */
+[dir="rtl"] .lang-dropdown {
+  right: auto;
+  left: 0;
+}
+
+body.light .lang-dropdown {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.10), var(--glass-inner-glow);
+}
+
+.lang-dropdown::-webkit-scrollbar {
+  width: 4px;
+}
+
+.lang-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lang-dropdown::-webkit-scrollbar-thumb {
+  background: rgba(136, 153, 166, 0.3);
+  border-radius: 4px;
+}
+
+.lang-dropdown::-webkit-scrollbar-thumb:hover {
+  background: rgba(136, 153, 166, 0.5);
+}
+
+@keyframes langDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s ease;
+  border: none;
+  background: none;
+  width: 100%;
+  font-family: inherit;
+  font-size: calc(13px * var(--text-scale, 1));
+  color: var(--text-primary);
+}
+
+.lang-option:hover {
+  background: rgba(96, 184, 255, 0.14);
+  color: var(--text-primary);
+}
+
+body.light .lang-option:hover {
+  background: rgba(10, 111, 219, 0.10);
+  color: var(--text-primary);
+}
+
+/* Selected language: clearly the brightest, most-contrasted row — stronger
+   tint, an inner accent ring, and an accent bar down the leading edge. */
+.lang-option.active {
+  background: rgba(96, 184, 255, 0.26);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(96, 184, 255, 0.5), inset 3px 0 0 0 var(--accent);
+}
+
+body.light .lang-option.active {
+  background: rgba(10, 111, 219, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(10, 111, 219, 0.4), inset 3px 0 0 0 var(--accent);
+}
+
+.lang-option-flag {
+  font-size: calc(18px * var(--text-scale, 1));
+  line-height: 1;
+}
+
+.lang-option-name {
+  flex: 1;
+  text-align: start;
+}
+
+.lang-option-check {
+  opacity: 0;
+  color: var(--accent);
+  transition: opacity 0.15s ease;
+}
+
+.lang-option.active .lang-option-check {
+  opacity: 1;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: calc(16px * var(--text-scale, 1));
+  transition: all 0.2s;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Tab content */
+.tab-content {
+  display: none;
+  padding: 12px 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    transform: translateY(4px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Fields */
+.field {
+  margin-bottom: 9px;
+}
+
+.field-label {
+  display: block;
+  font-size: calc(13px * var(--text-scale, 1));
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.field-label-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.field-label-row .field-label {
+  margin-bottom: 0;
+}
+
+.post-selection-panel {
+  margin-block-end: 12px;
+  padding: 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: var(--glass-edge);
+}
+
+body.light .post-selection-panel {
+  background: rgba(255, 255, 255, 0.34);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.post-selection-panel.is-empty {
+  border-color: rgba(244, 33, 46, 0.72);
+  box-shadow: 0 0 0 3px rgba(244, 33, 46, 0.12), var(--glass-edge);
+}
+
+.post-selection-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 10px;
+}
+
+.post-selection-heading h2 {
+  margin: 0 0 2px;
+  color: var(--text-primary);
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: 1.3;
+}
+
+.post-selection-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: 1.4;
+}
+
+.post-selection-count {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  color: var(--accent);
+  background: rgba(96, 184, 255, 0.1);
+  font-size: calc(11px * var(--text-scale, 1));
+  font-weight: 700;
+}
+
+.post-selection-list {
+  display: grid;
+  gap: 5px;
+}
+
+.post-choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.035);
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+body.light .post-choice {
+  background: rgba(255, 255, 255, 0.60);
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: var(--glass-inner-glow), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.post-choice:hover {
+  border-color: var(--glass-border-strong);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+body.light .post-choice:hover {
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.post-choice input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.post-choice-check {
+  display: grid;
+  place-items: center;
+  inline-size: 18px;
+  block-size: 18px;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 5px;
+  background: var(--input-bg);
+  box-shadow: var(--glass-inner-glow);
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.post-choice input:checked + .post-choice-check {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.post-choice input:checked + .post-choice-check::after {
+  content: "";
+  inline-size: 8px;
+  block-size: 4px;
+  border-left: 2px solid #08223a;
+  border-bottom: 2px solid #08223a;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+body.light .post-choice input:checked + .post-choice-check::after {
+  border-color: #ffffff;
+}
+
+[dir="rtl"] .post-choice input:checked + .post-choice-check::after {
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.post-choice input:focus-visible:where(body:not([data-input-modality="pointer"]) *) + .post-choice-check {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.post-choice-copy {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+
+.post-choice-copy strong {
+  color: var(--text-primary);
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: 1.25;
+}
+
+.post-choice-copy span {
+  color: var(--text-secondary);
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: 1.35;
+}
+
+.post-type-choice {
+  grid-template-columns: 30px minmax(0, 1fr) 18px;
+  gap: 10px;
+  min-height: 44px;
+  padding-block: 8px;
+  padding-inline: 10px;
+}
+
+.post-type-choice:has(input:checked) {
+  border-color: rgba(111, 191, 255, 0.14);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.post-type-choice:has(input:focus-visible:where(body:not([data-input-modality="pointer"]) *)) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+body.light .post-type-choice:has(input:checked) {
+  border-color: rgba(36, 113, 177, 0.22);
+  background: rgba(255, 255, 255, 0.64);
+}
+
+.post-type-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 0;
+  background: transparent;
+  opacity: 0.78;
+}
+
+.post-type-icon svg {
+  display: block;
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+.post-type-icon--original {
+  color: #62b9ff;
+}
+
+.post-type-icon--quote {
+  color: #c69aff;
+}
+
+.post-type-icon--reply {
+  color: #ff8fbc;
+}
+
+.post-type-icon--repost {
+  color: #68e2a1;
+}
+
+.post-type-icon--article {
+  color: #ffb75e;
+}
+
+body.light .post-type-icon--original {
+  color: #147ac1;
+}
+
+body.light .post-type-icon--quote {
+  color: #7c3aed;
+}
+
+body.light .post-type-icon--reply {
+  color: #c02669;
+}
+
+body.light .post-type-icon--repost {
+  color: #18864b;
+}
+
+body.light .post-type-icon--article {
+  color: #b85800;
+}
+
+.post-type-choice input:checked ~ .post-type-icon {
+  opacity: 1;
+}
+
+.post-type-choice input:not(:checked) ~ .post-choice-copy,
+.post-type-choice input:not(:checked) ~ .post-choice-check {
+  opacity: 0.68;
+}
+
+.post-type-choice input:checked ~ .post-choice-check {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.post-type-choice input:checked ~ .post-choice-check::after {
+  content: "";
+  inline-size: 8px;
+  block-size: 4px;
+  border-left: 2px solid #08223a;
+  border-bottom: 2px solid #08223a;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+body.light .post-type-choice input:checked ~ .post-choice-check::after {
+  border-color: #ffffff;
+}
+
+[dir="rtl"] .post-type-choice input:checked ~ .post-choice-check::after {
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.post-type-choice input:focus-visible:where(body:not([data-input-modality="pointer"]) *) ~ .post-choice-check {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.post-selection-note,
+.post-selection-error {
+  margin: 9px 1px 0;
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: 1.4;
+}
+
+.post-selection-note {
+  color: var(--text-secondary);
+}
+
+.post-selection-error {
+  color: #ff9098;
+  font-weight: 600;
+}
+
+body.light .post-selection-error {
+  color: #b91c1c;
+}
+
+.output-format-note {
+  margin: 6px 1px 0;
+  color: var(--text-secondary);
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: 1.4;
+}
+
+.xlsx-photo-options {
+  margin-block: 3px 12px;
+  padding-block-start: 11px;
+  border-block-start: 1px solid var(--border);
+}
+
+.xlsx-photo-options .post-selection-heading {
+  margin-block-end: 7px;
+  padding-inline: 1px;
+}
+
+.xlsx-photo-choice {
+  grid-template-columns: 30px minmax(0, 1fr) 18px;
+  gap: 9px;
+  min-height: 60px;
+  padding-block: 9px;
+}
+
+.xlsx-photo-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 0;
+  background: transparent;
+  opacity: 0.78;
+}
+
+.xlsx-photo-icon svg {
+  display: block;
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+.xlsx-photo-icon--links {
+  color: #57c9ff;
+}
+
+.xlsx-photo-icon--embed {
+  color: #cf8dff;
+}
+
+body.light .xlsx-photo-icon--links {
+  color: #087aa9;
+}
+
+body.light .xlsx-photo-icon--embed {
+  color: #7d31b3;
+}
+
+.xlsx-photo-choice input:checked ~ .xlsx-photo-icon {
+  opacity: 1;
+}
+
+.xlsx-photo-choice input:not(:checked) ~ .post-choice-copy,
+.xlsx-photo-choice input:not(:checked) ~ .post-choice-check {
+  opacity: 0.7;
+}
+
+.xlsx-photo-choice--recommended {
+  border-color: rgba(255, 212, 90, 0.28);
+  background: rgba(255, 212, 90, 0.075);
+  box-shadow: inset 0 0 0 1px rgba(255, 212, 90, 0.08),
+    0 3px 12px rgba(255, 196, 61, 0.07);
+}
+
+.xlsx-photo-choice--recommended:hover {
+  border-color: rgba(255, 212, 90, 0.48);
+  background: rgba(255, 212, 90, 0.12);
+}
+
+body.light .xlsx-photo-choice--recommended {
+  border-color: rgba(180, 112, 0, 0.28);
+  background: rgba(255, 188, 46, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(180, 112, 0, 0.06),
+    0 3px 12px rgba(125, 78, 0, 0.07);
+}
+
+body.light .xlsx-photo-choice--recommended:hover {
+  border-color: rgba(160, 96, 0, 0.42);
+  background: rgba(255, 188, 46, 0.16);
+}
+
+.xlsx-photo-choice-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: 1.25;
+}
+
+.post-choice-copy .xlsx-photo-recommended-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 16px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #24324a;
+  background: #ffd45a;
+  box-shadow: 0 2px 8px rgba(255, 212, 90, 0.24);
+  font-size: calc(9px * var(--text-scale, 1));
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+}
+
+body.light .post-choice-copy .xlsx-photo-recommended-badge {
+  color: #24324a;
+  background: #ffd45a;
+  box-shadow: 0 2px 7px rgba(125, 72, 0, 0.18);
+}
+
+.xlsx-photo-choice .post-choice-check {
+  border-radius: 50%;
+}
+
+.xlsx-photo-choice input:checked ~ .post-choice-check {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.xlsx-photo-choice input:checked ~ .post-choice-check::after,
+body.light .xlsx-photo-choice input:checked ~ .post-choice-check::after {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: #08223a;
+  transform: none;
+}
+
+body.light .xlsx-photo-choice input:checked ~ .post-choice-check::after {
+  background: #ffffff;
+}
+
+[dir="rtl"] .xlsx-photo-choice input:checked ~ .post-choice-check::after {
+  transform: none;
+}
+
+.xlsx-photo-choice input:focus-visible:where(body:not([data-input-modality="pointer"]) *) ~ .post-choice-check {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/* Quantity, Posts/Bookmarks, and User Lists are separate linear sections.
+   Straight rules match the rest of Settings; the DOM scopes keep each speed
+   adjacent to its own Scheduled breaks control. */
+.settings-control-group {
+  margin: 0;
+  padding: 0 0 14px;
+  border-block-end: 1px solid var(--border);
+}
+
+.settings-control-group > .field {
+  margin-block-end: 0;
+}
+
+.settings-control-group + .settings-control-group {
+  padding-block-start: 14px;
+}
+
+.settings-control-group + .about-settings-group {
+  margin-block-start: 0;
+  border-block-start: 0;
+}
+
+.mode-settings-group {
+  margin-block-end: 13px;
+  padding-block-end: 4px;
+  border-block-end: 1px solid var(--border);
+}
+
+.mode-settings-heading {
+  margin-block-end: 8px;
+  color: var(--text-primary);
+  font-size: calc(12px * var(--text-scale, 1));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Keep the expensive About enrichment and its dependent controls legible as
+   one settings group. The horizontal rules mark the group boundary; the
+   logical inline inset keeps the child controls subordinate in both LTR/RTL. */
+.about-settings-group {
+  margin-block: 14px;
+  padding-block: 12px;
+  border-block: 1px solid var(--border);
+}
+
+.about-settings-toggle {
+  margin-bottom: 0;
+}
+
+.about-settings-options {
+  margin-block-start: 12px;
+  margin-inline-start: 18px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--border);
+}
+
+.about-settings-options .field {
+  margin-bottom: 12px;
+}
+
+.about-settings-options .field:last-child {
+  margin-bottom: 0;
+}
+
+.about-retries-input {
+  flex: 0 0 72px;
+  width: 72px;
+}
+
+/* Full-popup confirmation for expensive or high-risk About settings. */
+.risk-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(7, 11, 30, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overscroll-behavior: contain;
+}
+
+.risk-dialog-card {
+  width: 100%;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 18px;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 16px;
+  background: rgba(26, 39, 72, 0.97);
+  box-shadow: 0 20px 56px rgba(5, 9, 25, 0.62), var(--glass-inner-glow);
+  color: var(--text-primary);
+}
+
+body.light .risk-dialog-backdrop {
+  background: rgba(30, 41, 89, 0.30);
+}
+
+body.light .risk-dialog-card {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 20px 56px rgba(30, 41, 89, 0.28), var(--glass-inner-glow);
+}
+
+.risk-dialog-icon {
+  margin-bottom: 8px;
+  font-size: calc(30px * var(--text-scale, 1));
+  line-height: 1;
+}
+
+.photo-permission-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.photo-permission-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin-block-end: 14px;
+}
+
+.photo-permission-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 209, 102, 0.42);
+  border-radius: 13px;
+  background: rgba(255, 209, 102, 0.12);
+  color: var(--warning);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+body.light .photo-permission-icon {
+  border-color: rgba(180, 83, 9, 0.30);
+  background: rgba(245, 158, 11, 0.10);
+}
+
+.photo-permission-heading .risk-dialog-title {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.risk-dialog-title {
+  margin: 0 0 10px;
+  font-size: calc(18px * var(--text-scale, 1));
+  line-height: 1.25;
+}
+
+.risk-dialog-body {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.photo-permission-body strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.photo-permission-card .photo-permission-heading,
+.photo-permission-card .risk-dialog-actions {
+  flex-shrink: 0;
+}
+
+.photo-permission-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline-end: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) transparent;
+}
+
+.photo-permission-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.photo-permission-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.photo-permission-body::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--text-muted);
+}
+
+.photo-permission-card .risk-dialog-actions {
+  flex-direction: row;
+}
+
+.photo-permission-card .risk-dialog-actions .btn {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  min-height: 48px;
+  padding-inline: 8px;
+  white-space: normal;
+}
+
+.risk-dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.risk-dialog-actions .btn {
+  width: 100%;
+}
+
+.risk-dialog-card:focus-visible:where(body:not([data-input-modality="pointer"]) *) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Toggle Switch */
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: calc(14px * var(--text-scale, 1));
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toggle-input:checked+.toggle-track .toggle-knob {
+  transform: translateX(16px);
+}
+
+/* RTL: the knob rests on the inline-start (right) edge and travels left when
+   checked — mirror of the LTR geometry above. */
+[dir="rtl"] .toggle-knob {
+  left: auto;
+  right: 2px;
+}
+
+[dir="rtl"] .toggle-input:checked+.toggle-track .toggle-knob {
+  transform: translateX(-16px);
+}
+
+/* TIER 4 — toggles (Date Range, Include retweets/replies, Auto-clear) share
+   one hover: a clearly visible accent glow ring, in both themes. */
+.toggle-label:hover .toggle-track {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow), inset 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* Date fields */
+.date-toggle-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: calc(11px * var(--text-scale, 1));
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+  outline: none;
+}
+
+.help-pop {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  width: min(300px, calc(100vw - 56px));
+  padding: 10px 12px;
+  border: 1px solid rgba(125, 190, 255, 0.38);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(21, 33, 56, 0.98), rgba(37, 43, 80, 0.98));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--text-primary);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.46);
+  font-size: calc(12px * var(--text-scale, 1));
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: start;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.help-long .help-pop {
+  top: auto;
+  bottom: calc(100% + 8px);
+  max-height: min(440px, calc(100vh - 80px));
+  overflow-y: auto;
+}
+
+/* RTL: anchor the popover to the inline-start (right) edge instead. */
+[dir="rtl"] .help-pop {
+  left: auto;
+  right: 0;
+}
+
+/* The detailed-account explanation is much longer than an ordinary tooltip,
+   especially after localization. Give it the popup's usable viewport instead
+   of forcing it above the trigger, where it can disappear behind the header.
+   popup.js updates its geometry custom properties when the tooltip opens. */
+.help-viewport .help-pop {
+  position: absolute;
+  left: var(--help-pop-left, 0);
+  right: auto;
+  top: var(--help-pop-safe-top, 8px);
+  bottom: auto;
+  z-index: 200;
+  width: var(--help-pop-width, min(300px, calc(100vw - 32px)));
+  max-height: var(--help-pop-max-height, calc(100vh - 16px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.help-viewport:hover .help-pop,
+.help-viewport:focus-visible:where(body:not([data-input-modality="pointer"]) *) .help-pop {
+  pointer-events: auto;
+}
+
+/* Bold spans (**...**) carry the gist — they read on their own at a glance. */
+.help-pop strong {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.date-help:hover,
+.date-help:focus-visible:where(body:not([data-input-modality="pointer"]) *) {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.date-help:hover .help-pop,
+.date-help:focus-visible:where(body:not([data-input-modality="pointer"]) *) .help-pop {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: helpPopIn 0.15s ease;
+}
+
+@keyframes helpPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+body.light .help-pop {
+  border-color: rgba(10, 111, 219, 0.32);
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--text-primary);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+}
+
+.date-fields {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.date-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-label {
+  font-size: calc(13px * var(--text-scale, 1));
+  color: var(--text-secondary);
+  min-width: 40px;
+}
+
+/* Cooldown row */
+.cooldown-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: calc(13px * var(--text-scale, 1));
+  color: var(--text-secondary);
+}
+
+/* Custom export-speed inputs (shown only when the ⚠️ Custom preset is picked) */
+.custom-speed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.safety-break-setting {
+  margin-block-start: 11px;
+  padding: 0;
+}
+
+.safety-break-setting .toggle-label {
+  min-width: 0;
+}
+
+.safety-break-setting .toggle-label > span:last-child {
+  line-height: 1.35;
+}
+
+/* Labels stay independent of numeric values so every locale can describe the
+   two break settings without stitching together plural-sensitive fragments. */
+.safety-break-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
+  color: var(--text-secondary);
+}
+
+.safety-break-field > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.safety-break-field > input {
+  flex: 0 0 64px;
+}
+
+.safety-break-rows {
+  display: grid;
+  gap: 8px;
+  margin-inline-start: 33px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid rgba(88, 224, 210, 0.46);
+}
+
+body.light .safety-break-rows {
+  border-inline-start-color: rgba(10, 111, 219, 0.72);
+}
+
+/* Keep these short help popovers below their setting row. Anchoring them to
+   the icon can push a 300px popover off-screen when a translated label is short. */
+.date-help.help-local {
+  position: static;
+}
+
+.help-local .help-pop {
+  left: auto;
+  right: 0;
+  top: calc(100% + 8px);
+  bottom: auto;
+  width: min(300px, 100%);
+}
+
+.help-local.help-tall .help-pop {
+  max-height: min(440px, calc(100vh - 80px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.help-local.help-tall:hover .help-pop,
+.help-local.help-tall:focus-visible:where(body:not([data-input-modality="pointer"]) *) .help-pop {
+  pointer-events: auto;
+}
+
+[dir="rtl"] .help-local .help-pop {
+  left: 0;
+  right: auto;
+}
+
+/* When a locale empties an inline label (e.g. the CJK auto-clear row puts the
+   whole phrase after the number), drop the empty span so it leaves no gap. */
+.cooldown-row span:empty {
+  display: none;
+}
+
+/* Status */
+.status-header {
+  margin-bottom: 10px;
+}
+
+.status-title-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.status-text {
+  font-weight: 600;
+  font-size: calc(15px * var(--text-scale, 1));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-phase-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.status-phase-help {
+  flex: 0 0 auto;
+}
+
+.status-subtitle {
+  margin: 4px 0 0 27px;
+  color: var(--text-secondary);
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: 1.4;
+}
+
+[dir="rtl"] .status-subtitle {
+  margin-right: 27px;
+  margin-left: 0;
+}
+
+.export-status.phase-rate-limit {
+  border-color: rgba(235, 245, 255, 0.58);
+  box-shadow:
+    0 0 0 1px rgba(12, 20, 39, 0.52),
+    0 8px 24px rgba(5, 9, 22, 0.32),
+    var(--glass-edge);
+}
+
+.export-status.phase-rate-limit .status-phase-icon {
+  color: #f7fbff;
+}
+
+.export-status.phase-safety-break {
+  border-color: rgba(88, 224, 210, 0.58);
+  box-shadow:
+    0 0 0 1px rgba(24, 127, 133, 0.24),
+    0 8px 24px rgba(5, 45, 50, 0.24),
+    var(--glass-edge);
+}
+
+.export-status.phase-safety-break .status-phase-icon {
+  color: #58e0d2;
+}
+
+.export-status.phase-stopped {
+  border-color: rgba(184, 174, 240, 0.54);
+  box-shadow:
+    0 0 0 1px rgba(139, 127, 209, 0.14),
+    0 8px 24px rgba(16, 12, 45, 0.22),
+    var(--glass-edge);
+}
+
+.stopped-state-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: #b8aef0;
+  filter: drop-shadow(0 0 5px rgba(184, 174, 240, 0.38));
+}
+
+body.light .export-status.phase-stopped {
+  border-color: rgba(91, 72, 174, 0.42);
+  box-shadow:
+    0 0 0 1px rgba(91, 72, 174, 0.08),
+    0 6px 18px rgba(42, 31, 92, 0.13),
+    var(--glass-edge);
+}
+
+body.light .stopped-state-icon {
+  color: #5b48ae;
+  filter: drop-shadow(0 0 4px rgba(91, 72, 174, 0.24));
+}
+
+body.light .export-status.phase-rate-limit .status-phase-icon {
+  color: #243451;
+}
+
+body.light .export-status.phase-safety-break .status-phase-icon {
+  color: #11676e;
+}
+
+.status-detail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(13px * var(--text-scale, 1));
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill,
+  .progress-fill.rate-limit,
+  .progress-fill.safety-break {
+    animation: none;
+  }
+}
+
+/* Inline link inside a status message (e.g. "log in to X" on auth errors) */
+#statusMessage a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+#statusMessage a:hover {
+  color: var(--accent-hover);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-green {
+  background: var(--success);
+  box-shadow: 0 0 6px rgba(0, 186, 124, 0.5);
+}
+
+.status-yellow {
+  background: var(--warning);
+  box-shadow: 0 0 6px rgba(255, 209, 102, 0.5);
+}
+
+.status-red {
+  background: var(--danger);
+  box-shadow: 0 0 6px rgba(244, 33, 46, 0.5);
+}
+
+/* Official Tabler player-play makes the saved/resumable affordance explicit.
+   The adjacent localized text still carries the meaning without relying on color. */
+.status-resumable {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: transparent;
+  box-shadow: none;
+  color: #b8aef0;
+}
+
+.resumable-state-icon {
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 0 5px rgba(184, 174, 240, 0.32));
+}
+
+body.light .status-resumable {
+  color: #5b48ae;
+}
+
+body.light .resumable-state-icon {
+  filter: drop-shadow(0 0 4px rgba(91, 72, 174, 0.22));
+}
+
+/* While the export is actively running (fetching or cooling down), the status
+   dot pulses to signal liveness. Toggled via the .live class from popup.js. */
+.status-dot.live {
+  animation: dotPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.74);
+  }
+}
+
+.tweet-count {
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 8px;
+}
+
+.download-plan {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: 1.35;
+}
+
+/* Buttons base */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: calc(15px * var(--text-scale, 1));
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+/* Unified button interaction: every clickable button lifts on hover and
+   presses in on click — applied here once so all variants behave identically. */
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* About */
+.about-content {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.about-icon {
+  margin-bottom: 8px;
+  color: #ffd60a;
+  /* Same glow radius as the header bolt (.logo) so the two look identical. */
+  --zap-glow: 8px;
+  --zap-glow-hi: 13px;
+  --zap-c1: rgba(255, 200, 36, 0.72);
+  --zap-c2: rgba(255, 222, 92, 1);
+  --zap-extra: drop-shadow(0 0 0 transparent);
+  filter: drop-shadow(0 0 var(--zap-glow) var(--zap-c1)) var(--zap-extra);
+  display: flex;
+  justify-content: center;
+  /* same periods as the header bolt; ladybug.js re-syncs their phase on tab open */
+  animation: zap-glow 5s ease-in-out infinite, zap-flicker 7s linear infinite;
+}
+
+.about-content h2 {
+  font-family: 'Avenir Next', 'Avenir', 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  font-size: calc(23px * var(--text-scale, 1));
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #4DA8FF, var(--accent) 55%, #1DA1F2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+}
+
+.about-desc {
+  color: var(--text-secondary);
+  font-size: calc(13px * var(--text-scale, 1));
+  margin-bottom: 16px;
+}
+
+/* ========== "HOW IT WORKS" ACCORDION ========== */
+.about-details {
+  text-align: start;
+  margin-bottom: 14px;
+}
+
+.details-heading {
+  font-size: calc(11px * var(--text-scale, 1));
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 4px 2px 10px;
+}
+
+.detail-item {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-edge);
+  overflow: hidden;
+}
+
+.detail-item + .detail-item {
+  margin-top: 8px;
+}
+
+.detail-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: calc(13px * var(--text-scale, 1));
+  font-weight: 600;
+  text-align: start;
+  transition: background 0.18s ease;
+}
+
+.detail-head:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.light .detail-head:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.detail-icon {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+  transition: color 0.18s ease;
+}
+
+.detail-icon::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.3;
+  filter: blur(8px);
+  transform: scale(1.12);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.detail-icon > svg {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.25;
+}
+
+.detail-title {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.detail-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.25s ease, color 0.18s ease;
+}
+
+.detail-item.open .detail-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.detail-item.open .detail-icon {
+  color: var(--accent);
+}
+
+.detail-item.open .detail-icon::before {
+  opacity: 0.42;
+  transform: scale(1.28);
+}
+
+/* Colored per-topic icons: the icon stays crisp while its accent becomes a
+   soft, circular glow instead of a rounded-square chip. */
+.detail-icon--green  { --ic: var(--ic-green); }
+.detail-icon--blue   { --ic: var(--ic-blue); }
+.detail-icon--purple { --ic: var(--ic-purple); }
+.detail-icon--cyan   { --ic: var(--ic-cyan); }
+.detail-icon--amber  { --ic: var(--ic-amber); }
+.detail-icon--pink   { --ic: var(--ic-pink); }
+.detail-icon--teal   { --ic: var(--ic-teal); }
+
+.detail-icon[class*="detail-icon--"] {
+  color: var(--ic);
+}
+
+.detail-item.open .detail-icon[class*="detail-icon--"] {
+  color: var(--ic);
+}
+
+/* Smooth height expand with no fixed max-height (never clips long translations) */
+.detail-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.detail-item.open .detail-body {
+  grid-template-rows: 1fr;
+}
+
+.detail-body-inner {
+  overflow: hidden;
+}
+
+.detail-body-inner p {
+  margin: 0;
+  padding: 0 12px 12px 50px;
+  font-size: calc(12px * var(--text-scale, 1));
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+[dir="rtl"] .detail-body-inner p {
+  padding: 0 50px 12px 12px;
+}
+
+/* ========== RELEASE HISTORY ========== */
+.about-updates {
+  margin-top: 18px;
+}
+
+.update-title {
+  line-height: 1.3;
+}
+
+.update-icon--current {
+  --update-icon: var(--ic-green);
+}
+
+.update-icon--previous {
+  --update-icon: var(--ic-amber);
+}
+
+.update-icon--archive {
+  --update-icon: var(--text-muted);
+}
+
+.update-icon {
+  color: var(--update-icon);
+}
+
+.detail-item.open .update-icon {
+  color: var(--update-icon);
+}
+
+.detail-body-inner.update-body p {
+  padding-bottom: 9px;
+}
+
+.update-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 0 12px 12px 50px;
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  font-size: calc(10px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.update-meta time,
+.update-meta-version {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.025em;
+}
+
+.update-meta-version {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.update-meta-separator {
+  opacity: 0.65;
+}
+
+[dir="rtl"] .update-meta {
+  margin: 0 50px 12px 12px;
+}
+
+/* Open-source card — quiet, outlined (secondary to the filled Rate CTA). */
+.about-source {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+}
+
+.about-source:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.about-source-logo {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.about-source-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+}
+
+[dir="rtl"] .about-source-text {
+  text-align: right;
+}
+
+.about-source-title {
+  font-size: calc(13px * var(--text-scale, 1));
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.about-source-sub {
+  font-size: calc(11px * var(--text-scale, 1));
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.about-source-arrow {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.about-source:hover .about-source-arrow {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
+[dir="rtl"] .about-source-arrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .about-source:hover .about-source-arrow {
+  transform: scaleX(-1) translate(1px, -1px);
+}
+
+.about-disclaimer {
+  font-size: calc(10px * var(--text-scale, 1));
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ========== CONTACT & SUPPORT ========== */
+.about-contact {
+  position: relative;
+  text-align: start;
+  margin: 10px 0 16px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-edge);
+}
+
+/* Ladybug: a 3 KB shell texture over articulated, distance-driven SVG legs. */
+.ladybug {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: none;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 3;
+  will-change: transform;
+  outline-offset: 4px;
+}
+.lb-heading, .lb-body { position: absolute; inset: 0; display: block; transform-origin: 50% 54%; }
+.lb-body { transition: transform 140ms cubic-bezier(.15,.8,.25,1), opacity 130ms ease-out; }
+.lb-limbs, .lb-shell { position: absolute; inset: 0; width: 22px; height: 22px; pointer-events: none; }
+.lb-limbs { fill: none; stroke: #87938c; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+body.light .lb-limbs { stroke: #242b25; }
+.lb-limbs .leg-lower { stroke-width: 1.1; }
+.lb-limbs .lb-antennae { stroke-width: 1.15; }
+.lb-limbs .leg, .lb-limbs .leg-lower { transform-box: view-box; }
+.leg-l1 { transform-origin: 12px 15px; }
+.leg-l1 .leg-lower { transform-origin: 6px 12px; }
+.leg-l2 { transform-origin: 11px 22px; }
+.leg-l2 .leg-lower { transform-origin: 5px 23px; }
+.leg-l3 { transform-origin: 12px 28px; }
+.leg-l3 .leg-lower { transform-origin: 7px 32px; }
+.leg-r1 { transform-origin: 28px 15px; }
+.leg-r1 .leg-lower { transform-origin: 34px 12px; }
+.leg-r2 { transform-origin: 29px 22px; }
+.leg-r2 .leg-lower { transform-origin: 35px 23px; }
+.leg-r3 { transform-origin: 28px 28px; }
+.leg-r3 .leg-lower { transform-origin: 33px 32px; }
+
+.lb-splat {
+  position: absolute;
+  width: 20px;
+  height: 15px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: .72;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+  border-radius: 58% 42% 60% 40% / 56% 62% 38% 44%;
+  background: radial-gradient(closest-side, rgba(208,50,34,.78), rgba(150,28,18,.52) 52%, rgba(90,16,12,0) 100%);
+  box-shadow: 5px -2px 0 -1.5px rgba(170,32,20,.62), -6px 2px 0 -2px rgba(135,24,16,.55), 2px 5px 0 -2px rgba(185,36,22,.5);
+  transition: opacity 1200ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-body { transition: opacity 130ms ease-out; }
+}
+
+.contact-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: calc(13px * var(--text-scale, 1));
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 7px;
+}
+
+.contact-header .icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.contact-lead {
+  font-size: calc(12px * var(--text-scale, 1));
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-btn + .contact-btn {
+  margin-top: 8px;
+}
+
+/* Leading icons — clean badges, no boxed "square in square" nesting */
+.contact-tg-logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgba(7, 11, 30, 0.25));
+}
+
+.contact-email-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-glow);
+  color: var(--accent);
+}
+
+.contact-btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.contact-btn-titlerow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.contact-btn-title {
+  font-size: calc(13px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.contact-btn-sub {
+  font-size: calc(10.5px * var(--text-scale, 1));
+  line-height: 1.35;
+  opacity: 0.9;
+}
+
+/* Telegram — primary, filled. Deeper blue so the white text + white badge pop */
+.contact-btn--telegram {
+  background: linear-gradient(135deg, #2AA3E0 0%, #1483C2 100%);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(20, 131, 194, 0.4), var(--glass-edge);
+}
+
+.contact-btn--telegram .contact-btn-title {
+  font-weight: 700;
+  font-size: calc(14px * var(--text-scale, 1));
+}
+
+.contact-btn--telegram .contact-btn-sub {
+  color: rgba(255, 255, 255, 0.95);
+  opacity: 1;
+}
+
+.contact-btn--telegram:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #36B2EA 0%, #1A8FCE 100%);
+  box-shadow: 0 0 0 3px rgba(54, 178, 234, 0.42), 0 12px 28px rgba(20, 131, 194, 0.55), var(--glass-edge);
+}
+
+/* "Preferred" pill — white on blue so it stands out (not blue-on-blue) */
+.contact-pill {
+  font-size: calc(9px * var(--text-scale, 1));
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #fff;
+  color: #1483C2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(7, 11, 30, 0.22);
+}
+
+/* Email — a STATIC glass info card (not one big button): address on top, then
+   two full-width, clearly separated actions, so the two options are obvious. */
+.contact-email {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-edge);
+}
+
+.contact-email-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-email-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.contact-email-addr {
+  font-size: calc(13px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+  word-break: break-all;
+  user-select: all;
+}
+
+.contact-email-note {
+  font-size: calc(10.5px * var(--text-scale, 1));
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.contact-email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+
+/* Equal halves while both labels fit; otherwise each takes a full line. */
+.email-action {
+  flex: 1 1 calc(50% - 4px);
+  min-width: max-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  font-size: calc(11.5px * var(--text-scale, 1));
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+body.light .email-action {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.email-action svg {
+  flex-shrink: 0;
+}
+
+.email-action:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.email-action .ico-check,
+.email-action .lbl-copied {
+  display: none;
+}
+
+/* Copy button — "Copied!" confirmation */
+.email-action.is-copied {
+  color: var(--success);
+  border-color: var(--success);
+  background: rgba(0, 186, 124, 0.14);
+  transform: none;
+}
+
+.email-action.is-copied .ico-copy,
+.email-action.is-copied .lbl-copy {
+  display: none;
+}
+
+.email-action.is-copied .ico-check {
+  display: inline-block;
+}
+
+.email-action.is-copied .lbl-copied {
+  display: inline;
+}
+
+/* Utility */
+.hidden {
+  display: none !important;
+}
+
+/* Scrollbar — the popup itself scrolls WITHOUT a visible bar. The always-on
+   6px track read as a heavy, ugly stripe against the glass and stole layout
+   width. Trackpad/wheel scrolling still works; inner scroll areas (language
+   dropdown, history list) keep their own slim styled bar via the rules below. */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Firefox: hide the popup's own scrollbar while keeping it scrollable. */
+html {
+  scrollbar-width: none;
+}
+
+/* Inner scroll area (history list) keeps a slim, unobtrusive bar — it has its
+   own max-height and benefits from a visible affordance. */
+.history-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+/* ========== TRANSITIONS ========== */
+.header,
+.tabs,
+.tab,
+.field,
+.export-status,
+  .footer,
+.toggle-track,
+.toggle-label,
+.date-help,
+.lang-btn,
+.lang-dropdown,
+.lang-option {
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* ========== TOASTS ========== */
+.toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 2000;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: calc(13px * var(--text-scale, 1));
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inner-glow);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  text-align: center;
+}
+
+.toast.toast-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Success and error toasts lead with a small status glyph. */
+.toast:has(.toast-icon) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: start;
+}
+.toast-icon { display: flex; flex: 0 0 auto; }
+.toast-icon svg { width: 18px; height: 18px; }
+
+/* A download in progress stays legible; it is busy, not unavailable. */
+#downloadBtn.is-busy:disabled { opacity: 0.85; cursor: progress; }
+
+/* Solid, high-contrast status toasts (the translucent versions blended into
+   the popup background and were hard to read). */
+.toast-error {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  background: linear-gradient(135deg, #f4313d, #cf1c27);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+}
+
+.toast-success {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  background: linear-gradient(135deg, #0cc187, #06966a);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+}
+
+/* ========== KEYBOARD FOCUS ========== */
+/* Visible focus ring for keyboard users (mouse clicks don't trigger it). */
+.btn:focus-visible:where(body:not([data-input-modality="pointer"]) *),
+.lang-btn:focus-visible:where(body:not([data-input-modality="pointer"]) *),
+.lang-option:focus-visible:where(body:not([data-input-modality="pointer"]) *),
+.theme-toggle:focus-visible:where(body:not([data-input-modality="pointer"]) *),
+.history-toggle:focus-visible:where(body:not([data-input-modality="pointer"]) *),
+.history-dl-btn:focus-visible:where(body:not([data-input-modality="pointer"]) *),
+.history-del-btn:focus-visible:where(body:not([data-input-modality="pointer"]) *),
+.history-clear-btn:focus-visible:where(body:not([data-input-modality="pointer"]) *),
+.input-small:focus-visible:where(body:not([data-input-modality="pointer"]) *),
+.toggle-input:focus-visible:where(body:not([data-input-modality="pointer"]) *) + .toggle-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A single keyboard ring; native mouse selection must not leave an outline. */
+.select:focus { outline: none; }
+body[data-input-modality="pointer"] :focus { outline: none; }
+.select:focus-visible:where(body:not([data-input-modality="pointer"]) *) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Tabs are full-bleed rectangles — a snug inner ring reads cleaner than an
+   offset outline box. */
+.tab:focus-visible:where(body:not([data-input-modality="pointer"]) *) {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* ========== REDUCED MOTION ========== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Shared workspace layout and user-controlled scale. */
+body { --ui-scale: 1; width: calc(350px * var(--ui-scale)); max-width: 100vw; }
+html.action-popup body { max-width: none; }
+.popup { width: 100%; zoom: var(--ui-scale); }
+.header { flex-wrap: wrap; gap: 8px; }
+.header-right { margin-inline-start: auto; }
+.tab { min-width: 0; }
+.export-format-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.export-format-row .field { min-width: 0; }
+.post-selection-panel, body.light .post-selection-panel { padding: 0; background: transparent; border: 0; box-shadow: none; }
+.post-selection-panel.is-empty { outline: 2px solid var(--danger); outline-offset: 4px; }
+.post-selection-heading h2 { font-size: calc(14px * var(--text-scale, 1)); font-weight: 600; }
+.post-selection-count { font-variant-numeric: tabular-nums; }
+.post-type-row { position: relative; border: 1px solid var(--glass-border); border-radius: 9px; background: var(--glass-bg); }
+.post-type-choice, body.light .post-type-choice,
+.post-type-choice:has(input:checked), body.light .post-type-choice:has(input:checked) {
+  grid-template-columns: 24px minmax(0, 1fr) 18px; gap: 9px;
+  min-height: 44px; padding: 10px; border: 0; border-radius: 8px; background: transparent;
+}
+.post-type-choice:hover, body.light .post-type-choice:hover { background: var(--bg-hover); }
+.post-type-choice:has(input:focus-visible:where(body:not([data-input-modality="pointer"]) *)) { outline-offset: -2px; }
+.post-type-choice:has(input:not(:checked)), body.light .post-type-choice:has(input:not(:checked)) { background: var(--bg-tertiary); }
+.post-type-icon, .post-type-icon svg { width: 24px; height: 24px; }
+.post-choice-copy strong { font-size: calc(14px * var(--text-scale, 1)); font-weight: 600; }
+.post-type-choice .post-choice-copy { padding-inline-end: 24px; }
+.post-type-choice input:not(:checked) ~ .post-choice-copy { opacity: 1; }
+.post-type-choice input:checked ~ .post-choice-check { box-shadow: none; }
+.date-help, .date-help.help-local { position: relative; flex: 0 0 auto; }
+button.date-help { background: transparent; padding: 0; width: 16px; height: 16px; font-family: inherit; }
+.post-type-row .post-type-help { position: absolute; inset-inline-end: 39px; top: 50%; transform: translateY(-50%); }
+.appearance-settings { margin-bottom: 12px; }
+.export-status { margin-bottom: 16px; gap: 10px; }
+.status-text { overflow-wrap: anywhere; }
+.tweet-count { font-size: calc(22px * var(--text-scale, 1)); font-weight: 650; line-height: 1.25; margin: 10px 0 12px; font-variant-numeric: tabular-nums; }
+.status-detail { font-size: calc(13px * var(--text-scale, 1)); line-height: 1.4; }
+.status-action-stack.running-actions { padding-top: 10px; border-top: 1px solid var(--glass-border); }
+.status-action-stack.running-actions .btn-status-action { min-width: 90px; min-height: 40px; padding: 8px 12px; font-size: calc(13px * var(--text-scale, 1)); }
+.result-actions:not(:has(> :not(.hidden))) { display: none; }
+#tab-home > .actions:has(#startBtn:not(.hidden)) { position: sticky; bottom: 0; z-index: 2; padding: 8px 0 2px; }
+/* Every tooltip uses measured viewport bounds, including at non-default scale. */
+.date-help .help-pop, .help-long .help-pop, .help-viewport .help-pop, [dir="rtl"] .date-help .help-pop {
+  position: absolute; left: var(--help-pop-left, 0); right: auto;
+  top: var(--help-pop-safe-top, 8px); bottom: auto;
+  width: var(--help-pop-width, 300px); max-height: var(--help-pop-max-height, 400px);
+  overflow-y: auto; overscroll-behavior: contain; white-space: normal; z-index: 1000;
+  transform: none; animation: none;
+}
+/* CSS hover alone must not expose an unmeasured popover during reload. */
+.date-help:not(.help-open) .help-pop { display: none; }
+.date-help.help-open { z-index: 1000; }
+.date-help.help-open .help-pop { display: block; opacity: 1; pointer-events: auto; animation: none; transform: none; }
+.date-help.help-dismissed .help-pop { display: none; }
+@media (max-width: 340px) {
+  .popup { min-width: 0; }
+  .header { padding-inline: 12px; }
+  .tab-content { padding-inline: 12px; }
+  .post-type-choice { grid-template-columns: 18px minmax(0, 1fr) 18px; gap: 6px; padding-inline: 7px; }
+  .post-type-icon, .post-type-icon svg { width: 18px; height: 18px; }
+}
+body.simplified {
+  /* Dark utility theme (default) */
+  --bg-primary: #191d24;
+  --bg-secondary: #15191f;
+  --bg-secondary-rgb: 21, 25, 31;
+  --bg-tertiary: #111419;
+  --bg-hover: #242b35;
+  --text-primary: #eef2f7;
+  --text-secondary: #a9b4c2;
+  --text-muted: #8794a5;
+  --accent: #78bcff;
+  --accent-hover: #a0d0ff;
+  --accent-glow: rgba(96, 184, 255, 0.2);
+  --success: #00BA7C;
+  --warning: #FFD166;
+  --danger: #F4212E;
+  --border: #343d49;
+  --input-bg: #191f27;
+  /* Shadows tinted with the deep-navy backdrop instead of pure black — reads
+     more like real glass casting onto a colored surface. */
+  --shadow: rgba(7, 11, 30, 0.35);
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  /* Surface tokens; legacy glass names keep existing components compatible. */
+  --glass-bg: #181e26;
+  --glass-border: #303946;
+  --glass-border-strong: #526176;
+  --glass-blur: 0px;
+  /* Edge refraction: bright top hairline + faint dark bottom hairline so glass
+     panels catch light on one edge and fall into shadow on the other. */
+  --glass-inner-glow: none;
+  --glass-edge: none;
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  /* Contained shadow for in-flow cards (e.g. the export-status panel): a tight
+     ambient shadow that stays close to the card instead of bleeding down onto
+     the action buttons that sit right below it. */
+  --card-shadow: none;
+
+  /* Per-topic icon accents (About "How XPorter works" rows) */
+  --ic-green: #00BA7C;
+  --ic-blue: #60B8FF;
+  --ic-purple: #A78BFA;
+  --ic-cyan: #22D3EE;
+  --ic-amber: #FFC94D;
+  --ic-pink: #F472B6;
+  --ic-teal: #2DD4BF;
+}
+
+/* ========== LIGHT THEME ========== */
+body.light.simplified {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f3f5f8;
+  --bg-secondary-rgb: 243, 245, 248;
+  --bg-tertiary: #f8fafc;
+  --bg-hover: #eaf0f7;
+  --text-primary: #1d2735;
+  --text-secondary: #536278;
+  --text-muted: #627187;
+  --accent: #1268bc;
+  --accent-hover: #0d5499;
+  --accent-glow: rgba(10, 111, 219, 0.22);
+  --success: #00BA7C;
+  --warning: #F59E0B;
+  --danger: #F4212E;
+  --border: #cbd4e0;
+  --input-bg: #ffffff;
+  --shadow: rgba(30, 41, 89, 0.16);
+
+  --glass-bg: #ffffff;
+  --glass-border: #d7dfe9;
+  --glass-border-strong: #92a3b9;
+  --glass-blur: 0px;
+  --glass-inner-glow: none;
+  --glass-edge: none;
+  --glass-shadow: 0 8px 24px rgba(34, 47, 65, 0.08);
+  --card-shadow: none;
+
+  /* Per-topic icon accents — darker fills for light backgrounds */
+  --ic-green: #059669;
+  --ic-blue: #0A6FDB;
+  --ic-purple: #7C3AED;
+  --ic-cyan: #0891B2;
+  --ic-amber: #B45309;
+  --ic-pink: #DB2777;
+  --ic-teal: #0D9488;
+}
+
+
+body.simplified { background: var(--bg-tertiary) !important; }
+body.simplified .popup, body.simplified .header, body.simplified .tabs { background: var(--bg-tertiary) !important; box-shadow: none; backdrop-filter: none; }
+body.simplified .header::before { display: none; }
+body.simplified .brand { color: var(--text-primary); background: none; -webkit-text-fill-color: currentColor; }
+body.simplified .logo { color: var(--accent); filter: none; animation: none; }
+body.simplified .tab.active { background: var(--bg-hover); color: var(--accent); }
+body.simplified .select, body.simplified .input-small, body.simplified .account-card { background-color: var(--input-bg); border-color: var(--border); box-shadow: none; backdrop-filter: none; }
+body.simplified .account-meta--input { background: var(--bg-secondary); border-color: transparent; box-shadow: none; }
+body.simplified .post-type-choice { min-height: 42px; padding-block: 10px; }
+body.simplified .post-type-row { background: var(--input-bg); }
+body.simplified .export-status { background: var(--glass-bg); box-shadow: none; backdrop-filter: none; }
+body.simplified .btn-primary { background: var(--accent); color: var(--bg-tertiary); border-color: transparent; box-shadow: none; text-shadow: none; }
+body.simplified .btn-primary:hover { background: var(--accent-hover); box-shadow: none; transform: none; }
+body.light.simplified .btn-primary { color: #fff; }
+body.simplified .btn-secondary { background: var(--input-bg); box-shadow: none; }
+body.simplified .btn-status-action.btn-danger { background: transparent; color: var(--text-secondary); border-color: var(--border); box-shadow: none; }
+body.simplified .btn-status-action.btn-danger:hover { color: color-mix(in srgb, var(--danger) 70%, var(--text-primary)); background: color-mix(in srgb, var(--danger) 10%, transparent); }
+body.light.simplified .btn-status-action.btn-danger:hover { color: color-mix(in srgb, var(--danger) 80%, black); }
+body.simplified #tab-home > .actions { background: var(--bg-tertiary); }
+body.simplified .progress-bar { height: 5px; background: var(--border); }
+body.simplified .progress-fill { box-shadow: none; }
+body.simplified .progress-fill:not(.indeterminate):not(.cooldown):not(.rate-limit):not(.safety-break):not(.stopped) { background: var(--accent); animation: none; }
+body.simplified .progress-fill::after { display: none; }
+.progress-fill.indeterminate { width: 34% !important; background: var(--accent); animation: activitySweep 1.8s ease-in-out infinite alternate; }
+@keyframes activitySweep { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@media (prefers-reduced-motion: reduce) { .progress-fill.indeterminate { animation: none; transform: translateX(100%); } }
+
+/* Export controls share geometry and remain outlined before hover. */
+.export-status #downloadBtn,
+.export-status #resumeBtn,
+.export-status #newExportBtn {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: 1.25;
+  gap: 8px;
+}
+.export-status #newExportBtn,
+.export-status #resumeBtn {
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  box-shadow: var(--glass-inner-glow);
+}
+.export-status #newExportBtn:hover,
+.export-status #resumeBtn:hover { background: var(--bg-hover); border-color: var(--accent); }
+.export-status #downloadBtn {
+  color: var(--text-primary);
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 20%, var(--glass-bg));
+}
+.export-status #downloadBtn:hover { background: color-mix(in srgb, var(--accent) 32%, var(--glass-bg)); }
+.export-status .btn svg { width: 20px; height: 20px; flex: 0 0 20px; }
+.export-status .btn:active { scale: .96; }
+.export-status:not(.is-running) .progress-fill,
+.export-status:not(.is-running) .progress-fill::after { animation: none; }
+.export-status.is-running .progress-fill { overflow: hidden; }
+.export-status.is-running .progress-fill.indeterminate {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 30%, transparent), var(--accent), color-mix(in srgb, var(--accent) 30%, transparent));
+  box-shadow: 0 0 12px var(--accent-glow);
+  animation: activitySweep 2.2s cubic-bezier(.45,0,.55,1) infinite alternate;
+}
+.export-status.is-running .progress-fill::after {
+  display: block;
+  background: linear-gradient(90deg, transparent, #ffffff70, transparent);
+  animation: counterBarGlint 2.4s ease-in-out infinite;
+}
+@keyframes counterBarGlint { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .export-status.is-running .progress-fill,
+  .export-status.is-running .progress-fill.indeterminate,
+  .export-status.is-running .progress-fill::after { animation: none; transition: none; }
+  .export-status .btn:active { scale: 1; }
+}
+
+/* Top-layer help never participates in the action window's preferred size. */
+.date-help .help-pop[popover] {
+  position: fixed; inset: auto; margin: 0;
+  left: var(--help-pop-left, 0px); top: var(--help-pop-safe-top, 0px);
+}
+.date-help .help-pop[popover]:not(:popover-open) { display: none; }
+.date-help .help-pop[popover]:popover-open { display: block; }
+
+/* ========== CONSISTENT NEUTRAL SURFACES AND INTERACTION ========== */
+/* Keep the gradient on the shell. Nested cards and inputs use an opaque
+   fill so their color does not depend on position or stacked transparency. */
+body.light:not(.simplified) :is(
+  .account-card, .account-meta--input, .post-choice, .post-type-row,
+  .history-toggle, .detail-item, .about-contact, .contact-email,
+  .email-action, .about-source, .btn-secondary, .feed-db-body
+) {
+  background: var(--control-bg);
+}
+
+/* The outer row owns the surface and ring; its label only owns the click.
+   This also covers unchecked choices and hovering the adjacent help button. */
+body .post-type-row > .post-type-choice:has(input),
+body.light .post-type-row > .post-type-choice:has(input) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.post-type-row, .detail-item, .account-card--editable {
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.detail-head:hover,
+body.light .detail-head:hover {
+  background: transparent;
+}
+
+body.simplified {
+  --control-hover-bg: var(--bg-hover);
+  --control-hover-shadow: 0 0 0 0 transparent;
+}
+
+/* Same blue border, ring and lift for every neutral rectangular control.
+   Explicit body variants keep theme overrides from splitting the behavior. */
+:is(body, body.light, body.simplified) :is(
+  .select, .input-small, .btn-secondary, .history-toggle,
+  .email-action, .about-source
+):is(:hover, :focus-visible:where(body:not([data-input-modality="pointer"]) *)),
+:is(body, body.light, body.simplified) .post-type-row:is(:hover, :has(input:focus-visible:where(body:not([data-input-modality="pointer"]) *))),
+:is(body, body.light, body.simplified) .detail-item:has(> .detail-head:is(:hover, :focus-visible:where(body:not([data-input-modality="pointer"]) *))),
+:is(body, body.light, body.simplified) .account-card--editable:is(:hover, :focus-within) {
+  background-color: var(--control-hover-bg);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow), var(--control-hover-shadow);
+  transform: translateY(-1px);
+}
+
+/* Apply keyboard focus to the whole row, without an extra inner rectangle. */
+.post-type-row > .post-type-choice:has(input:focus-visible:where(body:not([data-input-modality="pointer"]) *)),
+.detail-head:focus-visible:where(body:not([data-input-modality="pointer"]) *) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-type-row, .detail-item, .account-card--editable { transition: none; }
+}
+
+/* Each release-note point remains readable in every locale. */
+[data-i18n="update202Body"],
+[data-i18n="update200Body"] { white-space: pre-line; }

@@ -1,0 +1,172 @@
+/* Shared review surfaces: a quiet invitation with one clear action. */
+.xrp-overlay, .about-review {
+  --rp-bg: #172f49;
+  --rp-text: #f1f4f8;
+  --rp-muted: #c6d5e5;
+  --rp-border: rgb(114 181 255 / 35%);
+  --rp-accent: #ffda75;
+  --rp-on-accent: #352407;
+  --rp-tint: #2d3c50;
+  --rp-hover: rgb(255 255 255 / 7%);
+  color: var(--rp-text);
+}
+body.light .xrp-overlay, body.light .about-review {
+  --rp-bg: #f0f6ff;
+  --rp-text: #182536;
+  --rp-muted: #526174;
+  --rp-border: #a5c4ed;
+  --rp-accent: #ffd267;
+  --rp-on-accent: #352407;
+  --rp-tint: #eaf2ff;
+  --rp-hover: rgb(0 0 0 / 5%);
+}
+.xrp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(8 12 17 / 65%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+.xrp-overlay.xrp-in { opacity: 1; }
+.xrp-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 340px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 30px 23px 18px;
+  border: 1px solid var(--rp-border);
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 0%, rgb(74 149 232 / 20%), transparent 65%), var(--rp-bg);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 24%);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 180ms ease-out, transform 220ms ease-out;
+}
+.xrp-overlay.xrp-in .xrp-card { opacity: 1; transform: none; }
+/* Five stars are a visual invitation, not a selected or required rating. */
+.xrp-stars { display: flex; justify-content: center; gap: 9px; color: #ffd465; }
+.xrp-stars svg { width: 28px; height: 28px; filter: drop-shadow(0 2px 7px rgb(255 190 55 / 24%)); }
+.xrp-close {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--rp-muted);
+  cursor: pointer;
+}
+.xrp-close svg { width: 17px; height: 17px; }
+.xrp-close:hover { background: var(--rp-hover); }
+.xrp-title {
+  margin: 20px 0 16px;
+  font-size: calc(24px * var(--text-scale, 1));
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--rp-text);
+}
+.xrp-body {
+  margin: 0 0 22px;
+  font-size: calc(13px * var(--text-scale, 1));
+  line-height: 1.65;
+  color: var(--rp-muted);
+  white-space: pre-line;
+}
+.xrp-body strong, .about-review-body strong { color: var(--rp-text); font-weight: 650; }
+.xrp-btn-primary, .about-rate-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #ffe69a, var(--rp-accent));
+  color: var(--rp-on-accent);
+  font-family: inherit;
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 650;
+  line-height: 1.3;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgb(255 196 68 / 16%), inset 0 1px 0 rgb(255 255 255 / 45%);
+  transition: filter 140ms ease-out, transform 140ms ease-out;
+}
+.xrp-btn-primary svg, .about-rate-cta svg { width: 17px; height: 17px; flex-shrink: 0; }
+.xrp-btn-primary:hover, .about-rate-cta:hover { filter: brightness(1.08); }
+.xrp-btn-primary:active, .about-rate-cta:active { transform: scale(0.96); }
+.xrp-card button:focus-visible:where(body:not([data-input-modality="pointer"]) *), .about-rate-cta:focus-visible:where(body:not([data-input-modality="pointer"]) *) {
+  outline: 2px solid var(--rp-accent);
+  outline-offset: 3px;
+}
+.xrp-later {
+  display: block; width: 100%; min-height: 36px; margin-top: 10px;
+  border: 0; border-radius: 8px; padding: 8px; background: transparent;
+  color: var(--rp-muted); font: inherit; font-size: calc(13px * var(--text-scale, 1)); cursor: pointer;
+  transition: background 140ms ease-out, color 140ms ease-out;
+}
+.xrp-later:hover:not(:disabled) { background: var(--rp-hover); color: var(--rp-text); }
+.xrp-later:disabled, .xrp-close:disabled { opacity: 0.55; cursor: default; }
+.xrp-thanks-wrap { padding: 12px 0; text-align: center; }
+.xrp-thanks-icon { display: inline-flex; padding: 14px; border-radius: 50%; color: var(--rp-accent); background: var(--rp-tint); }
+.xrp-thanks-icon svg { width: 28px; height: 28px; }
+.about-review {
+  margin: 16px 0;
+  padding: 20px 16px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--rp-border);
+  background: radial-gradient(ellipse at 50% 0%, rgb(74 149 232 / 20%), transparent 65%), var(--rp-bg);
+  text-align: center;
+}
+.about-review-heading { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.about-review-heading .xrp-stars { gap: 7px; }
+.about-review-heading .xrp-stars svg { width: 23px; height: 23px; }
+.about-review-heading h3 { margin: 0; font-size: calc(20px * var(--text-scale, 1)); font-weight: 700; line-height: 1.3; text-wrap: balance; color: var(--rp-text); }
+.about-review-body { margin: 12px 0 16px; font-size: calc(12px * var(--text-scale, 1)); line-height: 1.6; color: var(--rp-muted); }
+.about-rate-label { font-size: calc(14px * var(--text-scale, 1)); }
+@media (prefers-reduced-motion: reduce) {
+  .xrp-overlay, .xrp-card, .xrp-btn-primary, .about-rate-cta { transition: none; }
+  .xrp-card, .xrp-btn-primary:active, .about-rate-cta:active { transform: none; }
+}
+
+body.light .xrp-stars { color: #a86a00; }
+/* One gentle greeting; no continuous flashing or button pulse. */
+@keyframes xrp-star-greet { 0% { opacity: 0; transform: translateY(4px) scale(0.85); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .xrp-in .xrp-stars svg { animation: xrp-star-greet 320ms ease-out both; }
+  .xrp-in .xrp-stars svg:nth-child(2) { animation-delay: 50ms; }
+  .xrp-in .xrp-stars svg:nth-child(3) { animation-delay: 100ms; }
+  .xrp-in .xrp-stars svg:nth-child(4) { animation-delay: 150ms; }
+  .xrp-in .xrp-stars svg:nth-child(5) { animation-delay: 200ms; }
+}
+
+/* A blue feature card keeps gold stars distinct on the light canvas. */
+body.light .about-review {
+  --rp-text: #f7faff;
+  --rp-muted: #d4e4f5;
+  --rp-border: #416e9e;
+  background: radial-gradient(ellipse at 50% 0%, rgb(92 170 255 / 32%), transparent 68%),
+    linear-gradient(145deg, #244e79, #193653);
+  box-shadow: 0 8px 22px rgb(30 73 118 / 16%), inset 0 1px 0 rgb(194 223 255 / 20%);
+}
+body.light .about-review .xrp-stars { color: #f5c454; }
+body.light .about-review .xrp-stars svg { filter: drop-shadow(0 2px 8px rgb(255 196 70 / 28%)); }

@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "XPorter — Kostenloser X/Twitter-Export · CSV/JSON/XLSX",
+    "description": "Extension name for CWS"
+  },
+  "extDescription": {
+    "message": "X-Beiträge, Lesezeichen und Kontolisten als CSV, JSON, XLSX oder TXT exportieren. Kostenlos. Dateien entstehen im Browser.",
+    "description": "Extension description for CWS"
+  }
+}

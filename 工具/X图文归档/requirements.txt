@@ -1,0 +1,14 @@
+requests==2.32.3
+Pillow==12.2.0
+numpy==2.4.6
+opencv-python==4.13.0.92
+onnxruntime==1.27.0
+rapidocr-onnxruntime==1.4.4
+winrt-runtime==4.2.1
+winrt-windows-foundation==4!10.0.28000.3231
+winrt-windows-foundation-collections==4!10.0.28000.3231
+winrt-windows-globalization==4!10.0.28000.3231
+winrt-windows-graphics-imaging==4!10.0.28000.3231
+winrt-windows-media-ocr==4!10.0.28000.3231
+winrt-windows-security-cryptography==4!10.0.28000.3231
+winrt-windows-storage-streams==4!10.0.28000.3231

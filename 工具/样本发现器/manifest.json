@@ -1,0 +1,1 @@
+{"manifest_version": 3, "name": "\u793e\u4f1a\u5b66\u7814\u7a76\u6837\u672c\u53d1\u73b0\u5668", "version": "1.1", "permissions": ["scripting"], "host_permissions": ["https://x.com/*"], "action": {"default_title": "\u6253\u5f00\u6837\u672c\u53d1\u73b0\u5668"}, "background": {"service_worker": "start.js"}}

@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "关注采样 · 中文研究（XPorter 本地改版）",
+  "version": "2.2.0",
+  "description": "从 X 公开关注列表筛选中文简介并导出 Markdown。",
+  "default_locale": "en",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "cookies",
+    "downloads",
+    "offscreen",
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://pbs.twimg.com/*"
+  ],
+  "action": {
+    "default_popup": "sample.html",
+    "default_icon": {
+      "16": "icons/bolt16.png",
+      "48": "icons/bolt48.png",
+      "128": "icons/bolt128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/sample-worker-220.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "utils/capture-contract.js",
+        "utils/native-request-template.js",
+        "content/feed-parser.js",
+        "content/interceptor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "content/capture-prerequisites.js",
+        "utils/rolling-counter.js",
+        "content/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
